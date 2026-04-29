@@ -2,16 +2,38 @@
   {
     "n": "01",
     "title": "Full Range",
-    "body": "Every rep moves through complete range of motion. If you can't own the position, you don't own the strength."
+    "body": "Every rep moves through complete range of motion. If you can't own the position, you don't own the strength.",
+    "image": "starting-blocks",
+    "imageAlt": "Sprinter loaded into starting blocks — full range, full intent.",
+    "bullets": [
+      "Squat below parallel — every rep, every load.",
+      "Press overhead, not just to your forehead.",
+      "If you can't own the position empty, you don't own it loaded."
+    ]
   },
   {
     "n": "02",
     "title": "Mobility First",
-    "body": "Patterns borrowed from gymnastics keep joints healthy and movement clean — at 30, at 50, at 70."
+    "body": "Patterns borrowed from gymnastics keep joints healthy and movement clean — at 30, at 50, at 70.",
+    "image": "training-portrait",
+    "imageAlt": "Trackside training portrait — clean, mobile, ready.",
+    "bullets": [
+      "Warm-ups built around active range, not bouncy stretching.",
+      "Joint prep before load — every session, every time.",
+      "Mobility you can use under tension — not just on a mat."
+    ]
   },
   {
     "n": "03",
     "title": "Drug-Free",
-    "body": "Pro-level results without long-term consequences. Built to last a lifetime, not a season."
+    "body": "Pro-level results without long-term consequences. Built to last a lifetime, not a season.",
+    "image": "coaching-session",
+    "imageAlt": "Coaching session — programming for life, not for one season.",
+    "objectPosition": "center center",
+    "bullets": [
+      "Won an IDFA Pro Card without a single banned compound.",
+      "Programs that scale at 30, 50, 70 — not just at 25.",
+      "Real recovery, real sleep, real food. No shortcuts."
+    ]
   }
 ]

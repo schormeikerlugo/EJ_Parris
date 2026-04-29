@@ -1,0 +1,145 @@
+/* =============================================================================
+   VoiceBand — black interlude poster between Gallery and Offers.
+   Variant 1: "Negative space poster" — 3 lines, big display type, gold strikes.
+   ============================================================================= */
+
+.root {
+  position: relative;
+  background-color: var(--color-black);
+  color: var(--color-on-black);
+  padding-block: clamp(7rem, 16vh, 13rem);
+  overflow: hidden;
+  isolation: isolate;
+  border-top: 1px solid var(--color-black-border);
+  border-bottom: 1px solid var(--color-black-border);
+}
+
+/* Subtle radial halo + grain feel */
+.root::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(201, 162, 75, 0.08), transparent 65%),
+    linear-gradient(180deg, #050505 0%, #000 50%, #050505 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Faint marquee-like word in the background */
+.bgWord {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-display);
+  font-size: clamp(8rem, 24vw, 24rem);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: rgba(201, 162, 75, 0.05);
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 0;
+  user-select: none;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.25rem, 1vw, 0.5rem);
+  max-width: 1320px;
+  margin-inline: auto;
+  text-align: left;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-3);
+  font-family: var(--font-heading);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: var(--tracking-nav);
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin-bottom: clamp(var(--sp-6), 3vw, var(--sp-12));
+}
+
+.eyebrow::before {
+  content: "";
+  width: 36px;
+  height: 1px;
+  background: var(--color-gold);
+}
+
+.line {
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 9vw, 8.5rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  color: var(--color-on-black);
+  margin: 0;
+  position: relative;
+  display: inline-block;
+  align-self: flex-start;
+}
+
+/* Lines 1 + 2: gold strike-through (text-decoration) */
+.lineStrike {
+  color: rgba(245, 241, 230, 0.55);
+  text-decoration: line-through;
+  text-decoration-color: var(--color-gold);
+  text-decoration-thickness: 4px;
+  text-decoration-skip-ink: none;
+}
+
+/* Line 3: highlighted, no strike */
+.lineActive {
+  color: var(--color-on-black);
+}
+
+.lineActive em {
+  font-style: normal;
+  color: var(--color-gold);
+}
+
+/* Caption / footer line under the 3 phrases */
+.caption {
+  margin-top: clamp(var(--sp-8), 4vw, var(--sp-12));
+  font-family: var(--font-heading);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--tracking-nav);
+  text-transform: uppercase;
+  color: rgba(245, 241, 230, 0.55);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-3);
+  align-self: flex-start;
+}
+
+.caption::before {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: rgba(245, 241, 230, 0.4);
+}
+
+@media (max-width: 768px) {
+  .line {
+    line-height: 1;
+  }
+  .lineStrike {
+    text-decoration-thickness: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line {
+    transition: none;
+  }
+}

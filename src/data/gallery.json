@@ -1,0 +1,63 @@
+{
+  "eyebrow": "The Highlight Reel",
+  "headline": "Receipts in motion.",
+  "lead": "Two decades of competition, coaching, and earning every milestone — captured in moments.",
+  "items": [
+    {
+      "slug": "commonwealth-relay-2006",
+      "alt": "EJ Parris running for Canada at the 2006 Melbourne Commonwealth Games relay.",
+      "tag": "Commonwealth · 2006",
+      "title": "Wearing the maple leaf in Melbourne.",
+      "orientation": "landscape",
+      "size": "lg"
+    },
+    {
+      "slug": "melbourne-sprint-2006",
+      "alt": "EJ Parris sprinting in a Canada vest at Melbourne 2006.",
+      "tag": "Team Canada",
+      "title": "Top speed for the country.",
+      "orientation": "portrait",
+      "size": "md"
+    },
+    {
+      "slug": "finish-line-pan-am",
+      "alt": "Pan American Games sprint finish — silver medal performance, 4x100m relay.",
+      "tag": "Pan Am · 2007",
+      "title": "Silver. 4×100m relay.",
+      "orientation": "landscape",
+      "size": "md"
+    },
+    {
+      "slug": "starting-blocks",
+      "alt": "Starting blocks — sprinter ready to fire out.",
+      "tag": "Track & Field",
+      "title": "Where every race is won.",
+      "orientation": "landscape",
+      "size": "md"
+    },
+    {
+      "slug": "idfa-bodybuilding",
+      "alt": "IDFA bodybuilding stage — drug-free competition.",
+      "tag": "IDFA Pro · 2014",
+      "title": "Drug-free. Pro Card earned.",
+      "orientation": "landscape",
+      "size": "md"
+    },
+    {
+      "slug": "training-portrait",
+      "alt": "EJ Parris portrait — trackside training session.",
+      "tag": "Coach POW",
+      "title": "Training that actually transfers.",
+      "orientation": "portrait",
+      "size": "md"
+    },
+    {
+      "slug": "coaching-session",
+      "alt": "EJ coaching a high-rise training session with dumbbells.",
+      "tag": "Pro Coaching",
+      "title": "Sessions that move pros.",
+      "orientation": "portrait",
+      "size": "md"
+    }
+  ]
+}

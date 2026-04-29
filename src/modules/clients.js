@@ -1,15 +1,18 @@
 /**
- * Clients — "Trusted by" sección cream con 4 categorías de clientes.
+ * Clients — "Trusted by" — layout 2 cols (intro+grid izq, portrait der).
  */
 import styles from './clients.module.css';
 import clientsData from '@/data/clients.json';
-import { qs, create } from '@/utils/dom.js';
+import { qs, qsa, create } from '@/utils/dom.js';
 
 export function initClients() {
   const section = qs('#clients');
   if (!section) return;
 
   section.classList.add(styles.root);
+
+  qs('[data-clients-inner]', section)?.classList.add(styles.inner);
+  qs('[data-clients-left]', section)?.classList.add(styles.left);
 
   // Intro
   const intro = qs('[data-clients-intro]', section);
@@ -20,7 +23,10 @@ export function initClients() {
     eyebrow.textContent = clientsData.eyebrow;
     eyebrow.dataset.reveal = '';
 
-    const headline = create('h2', { className: styles.headline });
+    const headline = create('h2', {
+      className: styles.headline,
+      attrs: { id: 'clients-headline' },
+    });
     headline.textContent = clientsData.headline;
     headline.dataset.reveal = '';
 
@@ -33,7 +39,7 @@ export function initClients() {
     intro.appendChild(lead);
   }
 
-  // Grid
+  // Grid (2x2)
   const grid = qs('[data-clients-grid]', section);
   if (grid) {
     grid.classList.add(styles.grid);
@@ -58,5 +64,16 @@ export function initClients() {
       item.appendChild(body);
       grid.appendChild(item);
     });
+  }
+
+  // Right column — portrait
+  const media = qs('[data-clients-media]', section);
+  if (media) {
+    media.classList.add(styles.media);
+    qs('[data-clients-image]', media)?.classList.add(styles.image);
+    qs('[data-clients-caption]', media)?.classList.add(styles.caption);
+    qsa('[data-clients-corner]', media).forEach((el) =>
+      el.classList.add(styles.corner),
+    );
   }
 }

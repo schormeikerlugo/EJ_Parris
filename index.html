@@ -45,10 +45,11 @@
           <nav data-nav aria-label="Primary">
             <a href="#hero" data-nav-link>Home</a>
             <a href="#about" data-nav-link>About</a>
-            <a href="#method" data-nav-link>Method</a>
-            <a href="#offers" data-nav-link>Services</a>
             <a href="#clients" data-nav-link>Clients</a>
-            <a href="#timeline" data-nav-link>Receipts</a>
+            <a href="#gallery" data-nav-link>Gallery</a>
+            <a href="#offers" data-nav-link>Offers</a>
+            <a href="#method" data-nav-link>Method</a>
+            <a href="#faq" data-nav-link>FAQ</a>
             <a href="#cta" data-nav-link>Contact</a>
           </nav>
 
@@ -316,26 +317,6 @@
       </section>
 
       <!-- ============================================================
-           3. METHOD — The Three Pillars (BLACK)
-           ============================================================ -->
-      <section id="method" aria-labelledby="method-headline">
-        <div class="container">
-          <div data-method-intro>
-            <p data-method-eyebrow data-reveal>The Method</p>
-            <h2 id="method-headline" data-method-headline data-reveal>
-              Strong is good. Strong + mobile is unstoppable.
-            </h2>
-            <p data-method-lead data-reveal>
-              Most lifters get tight. Most athletes get hurt. Coach POW's training is built
-              around three non-negotiables he's tested at every level of sport.
-            </p>
-          </div>
-
-          <div data-method-grid></div>
-        </div>
-      </section>
-
-      <!-- ============================================================
            4. RECEIPTS — Stat highlights (BLACK)
            ============================================================ -->
       <section id="receipts" aria-labelledby="receipts-headline">
@@ -387,8 +368,57 @@
            ============================================================ -->
       <section id="clients" aria-labelledby="clients-headline">
         <div class="container">
-          <div data-clients-intro></div>
-          <div data-clients-grid></div>
+          <div data-clients-inner>
+            <div data-clients-left>
+              <div data-clients-intro></div>
+              <div data-clients-grid></div>
+            </div>
+            <figure data-clients-media data-reveal>
+              <span data-clients-corner data-pos="tl" aria-hidden="true"></span>
+              <span data-clients-corner data-pos="tr" aria-hidden="true"></span>
+              <span data-clients-corner data-pos="bl" aria-hidden="true"></span>
+              <span data-clients-corner data-pos="br" aria-hidden="true"></span>
+              <picture>
+                <source type="image/webp" srcset="/images/clients/clients.webp 1x, /images/clients/clients@2x.webp 2x" />
+                <img
+                  data-clients-image
+                  src="/images/clients/clients.png"
+                  alt="EJ Parris portrait, side profile with sunglasses"
+                  loading="lazy"
+                  decoding="async"
+                  width="900"
+                  height="1400"
+                />
+              </picture>
+              <figcaption data-clients-caption><b>EST. 2016</b>Coach POW</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           6.5 GALLERY — Achievements highlight reel (BLACK)
+           ============================================================ -->
+      <section id="gallery" aria-labelledby="gallery-headline">
+        <div class="container">
+          <div data-gallery-intro></div>
+          <div data-gallery-grid></div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           6.7 VOICE BAND — Brand voice interlude (BLACK)
+           ============================================================ -->
+      <section id="voice" aria-label="Brand voice statement">
+        <span data-voice-bgword aria-hidden="true">POW</span>
+        <div class="container">
+          <div data-voice-inner>
+            <p data-voice-eyebrow data-reveal>Voice Rules</p>
+            <p data-voice-line="strike" data-reveal>No bro-speak.</p>
+            <p data-voice-line="strike" data-reveal>No hype-words.</p>
+            <p data-voice-line="active" data-reveal>The work <em>speaks.</em></p>
+            <span data-voice-caption>Confident · plainspoken · receipts only</span>
+          </div>
         </div>
       </section>
 
@@ -416,7 +446,27 @@
            8. TIMELINE — The Receipts (BLACK)
            ============================================================ -->
       <section id="timeline" aria-labelledby="timeline-headline">
-        <div class="container">
+        <div data-timeline-bg aria-hidden="true">
+          <picture>
+            <source
+              type="image/webp"
+              media="(max-width: 768px)"
+              srcset="/images/timeline/timeline-bg-1024.webp"
+            />
+            <source type="image/webp" srcset="/images/timeline/timeline-bg.webp" />
+            <img
+              data-timeline-image
+              src="/images/timeline/timeline-bg.jpg"
+              alt=""
+              loading="lazy"
+              decoding="async"
+              width="1920"
+              height="1080"
+            />
+          </picture>
+          <span data-timeline-overlay></span>
+        </div>
+        <div class="container" data-timeline-content>
           <div data-timeline-intro>
             <p data-timeline-eyebrow data-reveal>The Receipts</p>
             <h2 id="timeline-headline" data-timeline-headline data-reveal>
@@ -427,6 +477,38 @@
 
         <div data-timeline-rail>
           <div data-timeline-track></div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           8.5 METHOD — Deep dive of the 3 pillars (CREAM)
+           ============================================================ -->
+      <section id="method" aria-labelledby="method-headline">
+        <div class="container">
+          <div data-method-intro>
+            <p data-method-eyebrow data-reveal>The Method</p>
+            <h2 id="method-headline" data-method-headline data-reveal>
+              Strong is good. Strong + mobile is unstoppable.
+            </h2>
+            <p data-method-lead data-reveal>
+              Most lifters get tight. Most athletes get hurt. Coach POW's training is built
+              around three non-negotiables he's tested at every level of sport.
+            </p>
+          </div>
+
+          <div data-method-grid></div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           8.7 FAQ — Straight answers (CREAM)
+           ============================================================ -->
+      <section id="faq" aria-labelledby="faq-headline">
+        <div class="container">
+          <div data-faq-inner>
+            <div data-faq-intro></div>
+            <div data-faq-list></div>
+          </div>
         </div>
       </section>
 

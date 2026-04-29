@@ -7,6 +7,12 @@ export function initTimeline() {
   if (!section) return;
 
   section.classList.add(styles.root);
+
+  // Background image layer
+  qs('[data-timeline-bg]', section)?.classList.add(styles.bg);
+  qs('[data-timeline-overlay]', section)?.classList.add(styles.bgOverlay);
+  qs('[data-timeline-content]', section)?.classList.add(styles.content);
+
   qs('[data-timeline-intro]', section)?.classList.add(styles.intro);
   qs('[data-timeline-eyebrow]', section)?.classList.add(styles.eyebrow);
   qs('[data-timeline-headline]', section)?.classList.add(styles.headline);

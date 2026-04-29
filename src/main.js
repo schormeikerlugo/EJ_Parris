@@ -26,8 +26,11 @@ import { initMethod } from './modules/method.js';
 import { initReceipts } from './modules/receipts.js';
 import { initApproach } from './modules/approach.js';
 import { initClients } from './modules/clients.js';
+import { initGallery } from './modules/gallery.js';
+import { initVoiceBand } from './modules/voiceBand.js';
 import { initOffers } from './modules/offers.js';
 import { initTimeline } from './modules/timeline.js';
+import { initFaq } from './modules/faq.js';
 import { initClosingCta } from './modules/closingCta.js';
 
 // 4. Animations
@@ -44,12 +47,15 @@ ready(() => {
 
   initHero();
   initAbout();
-  initMethod();
   initReceipts();
   initApproach();
   initClients();
+  initGallery();
+  initVoiceBand();
   initOffers();
   initTimeline();
+  initMethod();
+  initFaq();
   initClosingCta();
   initFooter();
 

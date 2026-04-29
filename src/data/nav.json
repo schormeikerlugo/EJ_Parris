@@ -1,8 +1,10 @@
 [
   { "label": "Home", "href": "#hero" },
   { "label": "About", "href": "#about" },
-  { "label": "Method", "href": "#method" },
+  { "label": "Clients", "href": "#clients" },
+  { "label": "Gallery", "href": "#gallery" },
   { "label": "Offers", "href": "#offers" },
-  { "label": "Timeline", "href": "#timeline" },
+  { "label": "Method", "href": "#method" },
+  { "label": "FAQ", "href": "#faq" },
   { "label": "Contact", "href": "#cta" }
 ]

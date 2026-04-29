@@ -328,9 +328,9 @@
   position: relative;
   z-index: 2;
   background-color: transparent;
-  /* Bajados ~30% respecto al espacio anterior — más respiración arriba */
-  padding-top: clamp(var(--sp-12), 8vh, var(--sp-24));
-  padding-bottom: clamp(var(--sp-8), 4vh, var(--sp-12));
+  /* Acercados a la línea superior para que los iconos no queden cortados */
+  padding-top: clamp(var(--sp-4), 2.5vh, var(--sp-8));
+  padding-bottom: clamp(var(--sp-6), 3vh, var(--sp-10));
   margin-top: 0;
   flex-shrink: 0;
 }
