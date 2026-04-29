@@ -1,0 +1,129 @@
+/* =============================================================================
+   Design Tokens — EJ Parris / Coach POW
+   Single source of truth para colores, tipografía, espacios, motion.
+   ============================================================================= */
+
+:root {
+  /* ---------- Colors ---------- */
+  --color-navy: #0e1b2c;
+  --color-navy-soft: #152436;
+  --color-navy-deep: #0a1422;
+
+  --color-gold: #c9a24b;
+  --color-gold-soft: #d4b26a;
+  --color-gold-dark: #a78638;
+
+  --color-cream: #f7f4ec;
+  --color-cream-dark: #ede8da;
+  --color-cream-soft: #fbf9f3;
+
+  --color-ink: #0a0a0a;
+  --color-muted: #6b6b6b;
+  --color-muted-light: #a8a8a8;
+
+  /* Pure black palette (estilo referencia 2 — secciones dark) */
+  --color-black: #000000;
+  --color-black-soft: #0a0a0a;
+  --color-black-card: #111111;
+  --color-black-card-hover: #161616;
+  --color-black-border: rgba(255, 255, 255, 0.1);
+  --color-black-border-strong: rgba(255, 255, 255, 0.22);
+  --color-on-black: #ffffff;
+  --color-on-black-muted: rgba(255, 255, 255, 0.62);
+  --color-on-black-dim: rgba(255, 255, 255, 0.4);
+
+  --color-border: rgba(247, 244, 236, 0.15);
+  --color-overlay: rgba(0, 0, 0, 0.88);
+
+  /* Semánticos */
+  --color-bg: var(--color-black);
+  --color-bg-alt: var(--color-cream);
+  --color-fg: var(--color-cream);
+  --color-fg-on-light: var(--color-ink);
+  --color-accent: var(--color-gold);
+
+  /* ---------- Typography ---------- */
+  --font-display: 'Shuttle-X', 'Arial Black', sans-serif;
+  --font-heading: 'Montserrat', system-ui, -apple-system, sans-serif;
+  --font-body: 'Montserrat', system-ui, -apple-system, sans-serif;
+
+  /* Type scale (fluid) */
+  --fs-hero: clamp(3.5rem, 9vw, 8.75rem);
+  --fs-display: clamp(2.5rem, 6vw, 5rem);
+  --fs-h1: clamp(2.25rem, 5vw, 4rem);
+  --fs-h2: clamp(1.75rem, 3.5vw, 2.75rem);
+  --fs-h3: clamp(1.25rem, 2vw, 1.5rem);
+  --fs-h4: 1.125rem;
+  --fs-body-lg: 1.125rem;
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-xs: 0.75rem;
+  --fs-stat: clamp(3rem, 7vw, 5.5rem);
+
+  --lh-tight: 0.95;
+  --lh-snug: 1.15;
+  --lh-base: 1.5;
+  --lh-loose: 1.75;
+
+  /* ---------- Spacing (4px base) ---------- */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.25rem;
+  --sp-6: 1.5rem;
+  --sp-8: 2rem;
+  --sp-10: 2.5rem;
+  --sp-12: 3rem;
+  --sp-16: 4rem;
+  --sp-20: 5rem;
+  --sp-24: 6rem;
+  --sp-32: 8rem;
+  --sp-40: 10rem;
+
+  /* ---------- Layout ---------- */
+  --container-max: 1440px;
+  /* Reducido 60% respecto al original (1.25rem,4vw,3rem) */
+  --container-pad: clamp(0.5rem, 1.6vw, 1.2rem);
+  --section-pad-y: clamp(4rem, 10vw, 8rem);
+
+  /* ---------- Tracking ---------- */
+  --tracking-tight: -0.02em;
+  --tracking-base: 0;
+  --tracking-wide: 0.08em;
+  --tracking-wider: 0.12em;
+  --tracking-nav: 0.18em;
+
+  /* ---------- Motion ---------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 200ms;
+  --dur-base: 400ms;
+  --dur-slow: 700ms;
+  --dur-slower: 1000ms;
+
+  /* ---------- Borders / Radii ---------- */
+  --radius-pill: 999px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+
+  --border-thin: 1px;
+  --border-base: 2px;
+
+  /* ---------- Shadows ---------- */
+  --shadow-sm: 0 1px 2px rgba(10, 10, 10, 0.1);
+  --shadow-md: 0 4px 16px rgba(10, 10, 10, 0.15);
+  --shadow-lg: 0 12px 32px rgba(10, 10, 10, 0.2);
+  --shadow-glow-gold: 0 0 24px rgba(201, 162, 75, 0.35);
+
+  /* ---------- Z-index ---------- */
+  --z-below: -1;
+  --z-base: 1;
+  --z-dropdown: 50;
+  --z-nav: 100;
+  --z-overlay: 500;
+  --z-modal: 1000;
+  --z-toast: 1500;
+}

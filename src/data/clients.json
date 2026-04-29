@@ -1,0 +1,27 @@
+{
+  "eyebrow": "Trusted By",
+  "headline": "The athletes athletes call.",
+  "lead": "Pro hockey players. Olympic competitors. Executives who can train with anyone in the world. They train with Coach POW.",
+  "categories": [
+    {
+      "tag": "NHL",
+      "title": "Pro Hockey Players",
+      "body": "Privately coached since 2011 — dry-land programming and off-season strength."
+    },
+    {
+      "tag": "Olympic",
+      "title": "Olympic Athletes",
+      "body": "Sprint mechanics, mobility, and full-range strength for elite track and field."
+    },
+    {
+      "tag": "Pro BB",
+      "title": "Pro Bodybuilders",
+      "body": "Drug-free contest prep — nutrition, posing, and stage-ready conditioning."
+    },
+    {
+      "tag": "Team Canada",
+      "title": "Rugby & Combat Sports",
+      "body": "Recruited by Team Canada Rugby; submission wrestling at U of A."
+    }
+  ]
+}

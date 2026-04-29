@@ -1,0 +1,35 @@
+[
+  {
+    "id": "recipes",
+    "tag": "Offer 01 · Nutrition",
+    "title": "The Secret Recipe Books",
+    "body": "The same meals Coach POW eats — and feeds his clients — when they're getting stage-ready, dropping body fat, or just trying to stop dreading dinner. Every recipe is built around one rule: food that fuels you should taste like food you actually want.",
+    "details": "Inside: macro-balanced breakfasts, post-training plates, cheat meals that won't undo your week, and the prep tricks Coach uses on the road.",
+    "cta": "Cook like a pro athlete eats.",
+    "ctaLabel": "Get the Recipe Books",
+    "ctaType": "external",
+    "ctaHref": "mailto:hello@coachpow.com?subject=Recipe%20Books"
+  },
+  {
+    "id": "workshop",
+    "tag": "Offer 02 · In Person",
+    "title": "Fitness Workshops",
+    "body": "A few times a year, Coach POW lands in a new city and runs a workshop. Two days. Hands-on. Small groups. You learn to move the way an Olympian moves — and you leave with the patterns burned into your body, not stuck in a notes app.",
+    "details": "Past stops have covered: sprint mechanics, full-range strength, gymnastic mobility, and how to program all three without breaking yourself.",
+    "cta": "Find the next city. Get on the list.",
+    "ctaLabel": "Join the Waitlist",
+    "ctaType": "external",
+    "ctaHref": "mailto:hello@coachpow.com?subject=Workshop%20Waitlist"
+  },
+  {
+    "id": "1on1",
+    "tag": "Offer 03 · Private Coaching",
+    "title": "1-on-1 Training",
+    "body": "Pro hockey players. Olympic athletes. High-profile clients who can train with anyone in the world. They train with Coach POW. Now you can too.",
+    "details": "What you get: a program written for your body, your sport, and your goals — backed by the same eye for detail that's built champions for over a decade. Remote or in person. Limited spots, by application only.",
+    "cta": "If pros trust him with their careers, imagine what he can do with your goals.",
+    "ctaLabel": "Apply Now",
+    "ctaType": "form",
+    "ctaHref": "#application-form"
+  }
+]

@@ -1,0 +1,53 @@
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  flex: 0 0 auto;
+  width: clamp(280px, 28vw, 380px);
+  padding: var(--sp-8);
+  background-color: var(--color-black-card);
+  border: 1px solid var(--color-black-border);
+  border-radius: 20px;
+  position: relative;
+  transition:
+    border-color var(--dur-base) var(--ease-out),
+    background-color var(--dur-base) var(--ease-out);
+}
+
+.item:hover {
+  border-color: var(--color-black-border-strong);
+  background-color: var(--color-black-card-hover);
+}
+
+.year {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 3vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-on-black);
+  letter-spacing: -0.02em;
+  font-style: italic;
+}
+
+.dot {
+  position: absolute;
+  top: var(--sp-8);
+  right: var(--sp-8);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-on-black);
+}
+
+.milestone {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  color: var(--color-on-black-muted);
+  line-height: var(--lh-loose);
+}
+
+@media (max-width: 1023px) {
+  .item {
+    width: 100%;
+  }
+}

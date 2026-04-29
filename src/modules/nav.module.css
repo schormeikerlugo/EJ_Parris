@@ -1,0 +1,5 @@
+/* Espacio reservado para estilos específicos de comportamiento de nav
+   (la mayor parte vive en components/header.module.css) */
+.smoothScrollTarget {
+  scroll-margin-top: 96px;
+}

@@ -1,0 +1,50 @@
+/* =============================================================================
+   Globals — Utilidades mínimas globales (no scoped por CSS Modules)
+   ============================================================================= */
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+
+.section {
+  padding-block: var(--section-pad-y);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Light section variant (cream background) */
+.section-light {
+  background-color: var(--color-cream);
+  color: var(--color-fg-on-light);
+}
+
+/* HUD decorative line — usado en hero corners */
+.hud-line {
+  position: absolute;
+  background: var(--color-gold);
+  opacity: 0.4;
+}
+
+/* GSAP reveal helper: estado inicial oculto. JS lo anima a visible. */
+.gsap-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+/* No-scroll lock (modal abierto) */
+body.no-scroll {
+  overflow: hidden;
+}

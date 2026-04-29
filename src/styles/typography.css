@@ -1,0 +1,64 @@
+/* =============================================================================
+   Typography — Fonts loading + global type styles
+   ============================================================================= */
+
+/* ---------- Google Fonts: Montserrat (heading + body) ---------- */
+/* @import MUST come first, before any other statement */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap');
+
+/* ---------- Local font: Shuttle-X (display) ---------- */
+@font-face {
+  font-family: 'Shuttle-X';
+  src: url('/fonts/SHUTTLE-X.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- Global type defaults ---------- */
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: var(--lh-base);
+  color: var(--color-fg);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: var(--lh-snug);
+}
+
+/* Display headlines (hero, section titles principales) */
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-tight);
+  text-transform: uppercase;
+}
+
+/* Eyebrow / Tag labels */
+.eyebrow {
+  font-family: var(--font-heading);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: var(--tracking-nav);
+  text-transform: uppercase;
+}
+
+p {
+  font-size: var(--fs-body);
+  line-height: var(--lh-loose);
+}
+
+strong,
+b {
+  font-weight: 600;
+}
