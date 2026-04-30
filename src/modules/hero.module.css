@@ -164,8 +164,19 @@
   min-height: clamp(480px, 60vh, 760px);
   display: block;
   align-self: stretch;
-  /* Permite que la imagen sobresalga (overflow del hero ya recorta) */
+  /* Permite que la imagen sobresalga (overflow del hero ya recorta).
+     Safari fix: contain layout/paint para que el translateX se calcule sobre
+     la dimensión final del wrapper, no sobre cálculos intermedios. */
   overflow: visible;
+  contain: layout paint;
+}
+
+/* Safari fix: <picture> es un wrapper inline-display que rompe el cálculo
+   de translateX en primera carga si <img> está absolute dentro. Hacemos que
+   <picture> sea un contenedor display:contents para que <img> sea hijo
+   directo del .portraitWrap a efectos de layout. */
+.portraitWrap picture {
+  display: contents;
 }
 
 /* Concentric circles SVG — centrados detrás del retrato, en el wrap derecho. */
@@ -189,16 +200,30 @@
   position: absolute;
   z-index: 2;
   bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
+  /* Safari fix: usar left/right:0 + margin-inline:auto en vez de
+     left:50% + translateX(-50%). Esto evita que Safari calcule la posición
+     contra un width "fantasma" (antes de que <picture>/<source> resuelva
+     la variante correcta), lo que provocaba el offset a la derecha al
+     primer paint. Además GSAP no manipula left/right, solo transform —
+     así no hay conflicto entre el centrado layout y la animación. */
+  left: 0;
+  right: 0;
+  margin-inline: auto;
   /* width controla el tamaño; height: auto preserva el aspect ratio nativo del PNG.
      SIN object-fit/max-height para no limitar el crecimiento.
-     max-width: none → sobreescribe el reset global (img { max-width: 100% }). */
+     max-width: none → sobreescribe el reset global (img { max-width: 100% }).
+     aspect-ratio explícito: Safari reserva el espacio correcto antes de
+     resolver el <picture>/<source>, evitando reflow/offset durante carga. */
   width: clamp(720px, 78vw, 1100px);
   max-width: none;
   height: auto;
+  aspect-ratio: 4096 / 2734;
   pointer-events: none;
   user-select: none;
+  /* Promover a capa propia: evita repaints raros en Safari durante el primer
+     render mientras GSAP arranca su timeline (scale 1.05 → 1). */
+  will-change: transform, opacity;
+  backface-visibility: hidden;
 }
 
 @media (max-width: 1280px) {
