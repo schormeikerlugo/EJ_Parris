@@ -123,7 +123,9 @@
 @media (max-width: 1023px) {
   .track {
     flex-direction: column;
-    padding-inline: 0;
+    /* Padding lateral generoso en mobile para que las cards respiren */
+    padding-inline: clamp(1.25rem, 5vw, 2rem);
+    gap: var(--sp-5);
   }
   .rail::before {
     left: 50%;

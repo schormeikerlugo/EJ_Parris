@@ -9,6 +9,7 @@ import './styles/reset.css';
 import './styles/typography.css';
 import './styles/base.css';
 import './styles/globals.css';
+import './styles/mobile-overrides.css';
 
 // 2. GSAP setup
 import './animations/registerGsap.js';

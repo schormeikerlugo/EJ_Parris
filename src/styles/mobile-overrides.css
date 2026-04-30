@@ -1,0 +1,352 @@
+/* =============================================================================
+   Mobile overrides (<768px)
+   - Centra contenido editorial en mobile sin tocar el desktop.
+   - Apply selectors usan IDs reales de las secciones para evitar dependencia de
+     CSS Modules hashed classnames.
+   ============================================================================= */
+
+@media (max-width: 768px) {
+  /* ---------- BLANKET RULE: every section main heading + eyebrow centered ---------- */
+  main > section h1,
+  main > section h2,
+  main > section h3 {
+    text-align: center !important;
+    margin-inline: auto !important;
+  }
+
+  /* Limit max-width constraints (in ch) — full container width on mobile */
+  main > section h1,
+  main > section h2,
+  main > section h3,
+  main > section p {
+    max-width: 100% !important;
+  }
+
+  /* Hero — special case (data-hero-* attributes) */
+  #hero [data-hero-content],
+  #hero [data-hero-headline-block],
+  #hero [data-hero-headline],
+  #hero [data-hero-tagline],
+  #hero [data-hero-sub],
+  #hero [data-hero-cta-wrap] {
+    text-align: center !important;
+    margin-inline: auto !important;
+    align-items: center !important;
+  }
+
+  #hero [data-hero-cta-wrap] {
+    justify-content: center !important;
+    flex-wrap: wrap;
+  }
+
+  /* ---------- Tighter section padding for long sections ---------- */
+  #method,
+  #faq,
+  #offers,
+  #timeline,
+  #gallery,
+  #clients,
+  #about,
+  #approach,
+  #receipts,
+  #voice {
+    padding-block: clamp(3rem, 9vw, 5rem);
+  }
+
+  /* ---------- Center all section intros / typography ---------- */
+  #about [data-about-card],
+  #about [data-about-eyebrow],
+  #about [data-about-headline],
+  #about [data-about-lead],
+  #about [data-about-body],
+  #about [data-about-highlights],
+  #receipts [data-receipts-intro],
+  #receipts [data-receipts-grid],
+  #receipts [data-receipts-item],
+  #approach [data-approach-inner],
+  #approach [data-approach-left],
+  #approach [data-approach-right],
+  #clients [data-clients-intro],
+  #clients [data-clients-left],
+  #clients [data-clients-grid],
+  #gallery [data-gallery-intro],
+  #voice [data-voice-inner],
+  #offers [data-offers-intro],
+  #offers [data-offers-grid],
+  #timeline [data-timeline-intro],
+  #method [data-method-intro],
+  #method [data-method-grid],
+  #faq [data-faq-intro],
+  #faq [data-faq-list],
+  #cta [data-cta-inner] {
+    text-align: center;
+    align-items: center !important;
+  }
+
+  /* Headlines/eyebrows/leads center themselves */
+  #about [data-about-headline],
+  #about [data-about-lead],
+  #receipts [data-receipts-headline],
+  #approach [data-approach-quote],
+  #clients [data-clients-intro] h2,
+  #clients [data-clients-intro] p,
+  #gallery [data-gallery-intro] h2,
+  #gallery [data-gallery-intro] p,
+  #voice [data-voice-line],
+  #voice [data-voice-eyebrow],
+  #voice [data-voice-caption],
+  #offers [data-offers-headline],
+  #offers [data-offers-lead],
+  #timeline [data-timeline-headline],
+  #method [data-method-headline],
+  #method [data-method-lead],
+  #faq [data-faq-intro] h2,
+  #faq [data-faq-intro] p {
+    margin-inline: auto !important;
+    max-width: 100% !important;
+  }
+
+  /* ---------- Eyebrow with dual dash (— EYEBROW —) instead of single ---------- */
+  #about [data-about-eyebrow],
+  #receipts [data-receipts-eyebrow],
+  #clients [data-clients-intro] > span:first-child,
+  #gallery [data-gallery-intro] > span:first-child,
+  #voice [data-voice-eyebrow],
+  #offers [data-offers-eyebrow],
+  #timeline [data-timeline-eyebrow],
+  #method [data-method-eyebrow],
+  #faq [data-faq-intro] > span:first-child {
+    align-self: center !important;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  /* Add trailing dash via ::after when missing */
+  #about [data-about-eyebrow]::after,
+  #receipts [data-receipts-eyebrow]::after,
+  #clients [data-clients-intro] > span:first-child::after,
+  #gallery [data-gallery-intro] > span:first-child::after,
+  #voice [data-voice-eyebrow]::after,
+  #offers [data-offers-eyebrow]::after,
+  #timeline [data-timeline-eyebrow]::after,
+  #method [data-method-eyebrow]::after,
+  #faq [data-faq-intro] > span:first-child::after {
+    content: "";
+    display: inline-block;
+    width: 28px;
+    height: 1px;
+    background-color: currentColor;
+    opacity: 0.7;
+  }
+
+  /* ---------- Receipts items (stat cards) centered ---------- */
+  #receipts [data-receipts-item] {
+    text-align: center;
+    align-items: center;
+  }
+
+  /* ---------- Method bullets — center the dash inline before the text ---------- */
+  #method [data-method-grid] ul {
+    list-style: none;
+    padding: 0;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  #method [data-method-grid] ul li {
+    padding-left: 0 !important;
+    text-align: center;
+  }
+
+  #method [data-method-grid] ul li::before {
+    position: relative !important;
+    display: inline-block;
+    margin-right: 8px;
+    top: -3px !important;
+    left: auto !important;
+  }
+
+  /* ---------- Method pillar texts centered ---------- */
+  #method [data-method-grid] article {
+    text-align: center;
+    align-items: center;
+  }
+
+  #method [data-method-grid] article > div {
+    align-items: center;
+    text-align: center;
+  }
+
+  /* ---------- About + Clients portraits: center, disable rotation, caption below ---------- */
+  #about figure,
+  #clients figure {
+    margin-inline: auto;
+  }
+
+  #about figcaption,
+  #clients figcaption {
+    position: static !important;
+    transform: none !important;
+    display: block;
+    text-align: center;
+    margin-top: 0.75rem;
+    align-self: center;
+  }
+
+  /* About/Clients highlights grid: keep 2x2 but center content */
+  #about [data-about-highlights] > div,
+  #about [data-about-highlights] dt,
+  #about [data-about-highlights] dd {
+    text-align: center;
+    align-items: center;
+  }
+
+  /* ---------- Clients grid items centered ---------- */
+  #clients [data-clients-grid] article {
+    text-align: center;
+    align-items: center;
+  }
+
+  #clients [data-clients-grid] article > span:first-child {
+    align-self: center !important;
+  }
+
+  /* ---------- Gallery captions centered (text-align inside captions) ---------- */
+  #gallery figcaption {
+    text-align: center;
+    align-items: center;
+  }
+
+  #gallery figcaption > span:first-child {
+    align-self: center !important;
+  }
+
+  /* ---------- Voice band lines centered, eyebrow + caption centered ---------- */
+  #voice [data-voice-inner] {
+    text-align: center;
+  }
+
+  #voice [data-voice-line] {
+    align-self: center !important;
+    text-align: center;
+    margin-inline: auto;
+  }
+
+  #voice [data-voice-caption] {
+    align-self: center !important;
+  }
+
+  /* Reduce voice strike-through thickness in mobile for legibility */
+  #voice [data-voice-line="strike"] {
+    text-decoration-thickness: 2px !important;
+  }
+
+  /* ---------- Offers cards centered ---------- */
+  #offers [data-offers-grid] article {
+    text-align: center;
+    align-items: center;
+  }
+
+  /* ---------- Timeline cards centered ---------- */
+  #timeline [data-timeline-track] > * {
+    text-align: center;
+    align-items: center;
+  }
+
+  /* ---------- FAQ — keep summary question on left + chevron right (UX), only center intro/panel ---------- */
+  #faq [data-faq-list] details summary {
+    text-align: left;
+    /* don't center summary content — keep affordance */
+  }
+
+  #faq [data-faq-list] details > p {
+    text-align: center;
+    margin-inline: auto;
+  }
+
+  /* ---------- CTA wrappers centered ---------- */
+  [data-cta-actions],
+  [data-offers-card-cta] {
+    justify-content: center !important;
+    align-items: center !important;
+  }
+
+  /* ---------- Footer centered in mobile ---------- */
+  footer [data-footer-inner],
+  footer [data-footer-brand],
+  footer [data-footer-links],
+  footer [data-footer-social],
+  footer [data-footer-bottom] {
+    text-align: center;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  footer [data-footer-description] {
+    margin-inline: auto;
+  }
+
+  footer [data-footer-links] {
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+  }
+
+  footer [data-footer-social-label]::after {
+    display: none;
+  }
+
+  /* ---------- Approach section ---------- */
+  #approach [data-approach-quote],
+  #approach [data-approach-attribution],
+  #approach [data-approach-principles] > * {
+    text-align: center;
+    align-items: center;
+  }
+}
+
+/* =============================================================================
+   Hover guard — only apply rich hover effects on devices with true hover.
+   On touch devices, key elements expose an "always-on lite" state below.
+   ============================================================================= */
+@media (hover: none) {
+  /* Gallery: caption visible always on touch */
+  #gallery figure figcaption {
+    transform: translateY(0) !important;
+    opacity: 1 !important;
+  }
+
+  #gallery figure::after {
+    opacity: 1 !important;
+  }
+
+  #gallery figure [data-gallery-corner],
+  #gallery figure span[data-pos] {
+    opacity: 0.6 !important;
+  }
+
+  /* Hero pillars: subtle gold tint on icon, no transform */
+  #hero [data-hero-pillar] {
+    transform: none !important;
+  }
+
+  /* Method media: no zoom on touch */
+  #method figure img {
+    transform: none !important;
+  }
+
+  /* FAQ icon: keep static (open/close on tap) */
+  #faq summary:hover {
+    color: inherit !important;
+  }
+}
+
+/* =============================================================================
+   Tap targets — minimum 44x44 on touch devices (WCAG)
+   ============================================================================= */
+@media (hover: none), (pointer: coarse) {
+  a, button, [role="button"], summary, [data-nav-link], [data-footer-link],
+  [data-footer-social-link], [data-menu-toggle] {
+    min-height: 44px;
+  }
+}

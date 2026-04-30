@@ -19,7 +19,7 @@
       property="og:description"
       content="Olympian. Pro drug-free bodybuilder. Coach to the pros. Train with the coach the pros call."
     />
-    <meta property="og:image" content="/images/hero/hero.png" />
+    <meta property="og:image" content="/images/hero/hero.webp" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -28,6 +28,24 @@
 
     <!-- Preload critical font -->
     <link rel="preload" href="/fonts/SHUTTLE-X.ttf" as="font" type="font/ttf" crossorigin />
+
+    <!-- Preload hero portrait (LCP) — responsive variants -->
+    <link
+      rel="preload"
+      as="image"
+      href="/images/hero/hero@sm.webp"
+      type="image/webp"
+      media="(max-width: 768px)"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="/images/hero/hero.webp"
+      type="image/webp"
+      media="(min-width: 769px)"
+      fetchpriority="high"
+    />
 
     <!-- Preconnect Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -148,15 +166,27 @@
                 <circle cx="300" cy="300" r="160" fill="none" stroke="currentColor" stroke-width="1" opacity="0.18" />
               </svg>
 
-              <img
-                src="/images/hero/hero.png"
-                alt="EJ Parris — professional fitness trainer"
-                data-hero-portrait
-                width="4096"
-                height="2734"
-                loading="eager"
-                fetchpriority="high"
-              />
+              <picture>
+                <source
+                  type="image/webp"
+                  media="(max-width: 768px)"
+                  srcset="/images/hero/hero@sm.webp"
+                />
+                <source
+                  type="image/webp"
+                  srcset="/images/hero/hero.webp 1x, /images/hero/hero@2x.webp 2x"
+                />
+                <img
+                  src="/images/hero/hero-1800.png"
+                  alt="EJ Parris — professional fitness trainer"
+                  data-hero-portrait
+                  width="2698"
+                  height="1800"
+                  loading="eager"
+                  decoding="async"
+                  fetchpriority="high"
+                />
+              </picture>
             </div>
           </div>
         </div>
@@ -563,13 +593,43 @@
 
           <nav data-footer-links aria-label="Footer">
             <a href="#about" data-footer-link data-reveal>About</a>
-            <a href="#method" data-footer-link data-reveal>Method</a>
-            <a href="#approach" data-footer-link data-reveal>Approach</a>
-            <a href="#offers" data-footer-link data-reveal>Services</a>
             <a href="#clients" data-footer-link data-reveal>Clients</a>
-            <a href="#timeline" data-footer-link data-reveal>Receipts</a>
+            <a href="#gallery" data-footer-link data-reveal>Gallery</a>
+            <a href="#offers" data-footer-link data-reveal>Offers</a>
+            <a href="#method" data-footer-link data-reveal>Method</a>
+            <a href="#faq" data-footer-link data-reveal>FAQ</a>
             <a href="#cta" data-footer-link data-reveal>Contact</a>
           </nav>
+        </div>
+
+        <div data-footer-social aria-label="Follow Coach POW">
+          <span data-footer-social-label>Follow</span>
+          <a
+            href="https://www.instagram.com/therealcoachpow/"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-footer-social-link
+            aria-label="Coach POW on Instagram"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none" />
+            </svg>
+            <span>Instagram</span>
+          </a>
+          <a
+            href="https://www.tiktok.com/@therealcoachpow"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-footer-social-link
+            aria-label="Coach POW on TikTok"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19.6 7.4a5.4 5.4 0 0 1-3.4-1.2 5.4 5.4 0 0 1-2-3.7h-3.5v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V8.7a6.1 6.1 0 1 0 5.3 6V9.6a8.7 8.7 0 0 0 5.4 1.9V7.9a5.5 5.5 0 0 1-0-.5z" />
+            </svg>
+            <span>TikTok</span>
+          </a>
         </div>
 
         <div data-footer-bottom>

@@ -185,27 +185,45 @@
 .corner[data-pos="bl"] { bottom: 10px; left: 10px; border-right: 0; border-top: 0; }
 .corner[data-pos="br"] { bottom: 10px; right: 10px; border-left: 0; border-top: 0; }
 
-/* hover */
-.item:hover img,
-.item:focus-visible img {
-  transform: scale(1.06);
-  filter: saturate(1.05) brightness(1);
+/* hover (only on devices with real hover) */
+@media (hover: hover) and (pointer: fine) {
+  .item:hover img,
+  .item:focus-visible img {
+    transform: scale(1.06);
+    filter: saturate(1.05) brightness(1);
+  }
+
+  .item:hover::after,
+  .item:focus-visible::after {
+    opacity: 1;
+  }
+
+  .item:hover .caption,
+  .item:focus-visible .caption {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  .item:hover .corner,
+  .item:focus-visible .corner {
+    opacity: 0.85;
+  }
 }
 
-.item:hover::after,
-.item:focus-visible::after {
-  opacity: 1;
-}
+/* Touch devices: caption visible always */
+@media (hover: none) {
+  .item .caption {
+    transform: translateY(0);
+    opacity: 1;
+  }
 
-.item:hover .caption,
-.item:focus-visible .caption {
-  transform: translateY(0);
-  opacity: 1;
-}
+  .item::after {
+    opacity: 1;
+  }
 
-.item:hover .corner,
-.item:focus-visible .corner {
-  opacity: 0.85;
+  .item .corner {
+    opacity: 0.5;
+  }
 }
 
 /* ---------- Asymmetric tile sizes (≥768px) ---------- */
@@ -325,6 +343,8 @@
   transform: translateY(-50%);
   width: 48px;
   height: 48px;
+  min-width: 48px;
+  min-height: 48px;
   border-radius: 50%;
   background: rgba(0, 0, 0, 0.55);
   border: 1px solid rgba(255, 255, 255, 0.25);
@@ -345,15 +365,18 @@
   transform: translateY(-50%) scale(1.05);
 }
 
-.lightboxPrev { left: clamp(8px, 2vw, 24px); }
-.lightboxNext { right: clamp(8px, 2vw, 24px); }
+/* Edge spacing avoids iOS swipe-back gesture conflict */
+.lightboxPrev { left: max(16px, 4vw); }
+.lightboxNext { right: max(16px, 4vw); }
 
 .lightboxClose {
   position: absolute;
-  top: clamp(12px, 2vw, 24px);
-  right: clamp(12px, 2vw, 24px);
-  width: 44px;
-  height: 44px;
+  top: clamp(16px, 3vw, 24px);
+  right: clamp(16px, 3vw, 24px);
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  min-height: 48px;
   border-radius: 50%;
   background: rgba(0, 0, 0, 0.55);
   border: 1px solid rgba(255, 255, 255, 0.25);
@@ -374,7 +397,10 @@
 }
 
 @media (max-width: 600px) {
-  .lightboxBtn { width: 40px; height: 40px; font-size: 1.25rem; }
+  /* Keep tap target ≥48px even on small screens */
+  .lightboxBtn { width: 48px; height: 48px; font-size: 1.25rem; }
+  .lightboxMeta { bottom: -64px; padding-inline: 1rem; }
+  .lightboxImage { max-height: 70vh; }
 }
 
 @media (prefers-reduced-motion: reduce) {

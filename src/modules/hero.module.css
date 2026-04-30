@@ -10,8 +10,10 @@
   padding-bottom: 0;
   overflow: hidden;
   isolation: isolate;
-  /* Hero ocupa el viewport completo y reparte espacio entre .inner y .pillars */
+  /* Hero ocupa el viewport completo y reparte espacio entre .inner y .pillars.
+     100dvh maneja la barra dinámica de iOS Safari / Chrome Android. */
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
 }
@@ -48,6 +50,32 @@
     grid-template-columns: 1fr;
     gap: var(--sp-12);
     align-items: center;
+  }
+
+  /* Center hero content (headline, tagline, subheadline, CTAs) on mobile */
+  .content {
+    align-items: center;
+    text-align: center;
+  }
+
+  .headline,
+  .headlineLine,
+  .tagline,
+  .subheadline {
+    text-align: center;
+    margin-inline: auto;
+  }
+
+  .headlineLine {
+    text-align: center;
+  }
+
+  .subheadline {
+    max-width: 36ch;
+  }
+
+  .ctaWrap {
+    justify-content: center;
   }
 }
 
@@ -182,29 +210,32 @@
 
 @media (max-width: 1023px) {
   .portraitWrap {
-    min-height: clamp(560px, 78vh, 820px);
-    margin-top: var(--sp-8);
+    min-height: clamp(420px, 50vh, 560px);
+    margin-top: var(--sp-6);
   }
   .circles {
-    width: 95vw;
-    height: 95vw;
-    max-width: 640px;
-    max-height: 640px;
+    width: clamp(280px, 75vw, 480px);
+    height: clamp(280px, 75vw, 480px);
   }
   .portrait {
-    width: min(140vw, 960px);
-    max-width: none;
+    /* Tamaño contenido al viewport — no overflow horizontal */
+    width: clamp(280px, 92vw, 540px);
+    max-width: 100%;
     height: auto;
   }
 }
 
 @media (max-width: 600px) {
   .portraitWrap {
-    min-height: 540px;
+    min-height: 380px;
+  }
+  .circles {
+    width: clamp(240px, 80vw, 380px);
+    height: clamp(240px, 80vw, 380px);
   }
   .portrait {
-    width: 150vw;
-    max-width: none;
+    width: clamp(260px, 90vw, 440px);
+    max-width: 100%;
   }
 }
 
@@ -469,39 +500,41 @@
   transition: opacity 320ms ease, color 320ms ease;
 }
 
-/* ---------- HOVER STATE ---------- */
-.pillar:hover {
-  transform: translateY(-4px);
-}
+/* ---------- HOVER STATE (only on devices with true hover) ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .pillar:hover {
+    transform: translateY(-4px);
+  }
 
-.pillar:hover::before {
-  opacity: 1;
-  transform: scaleY(1);
-}
+  .pillar:hover::before {
+    opacity: 1;
+    transform: scaleY(1);
+  }
 
-.pillar:hover::after {
-  transform: scaleX(1);
-}
+  .pillar:hover::after {
+    transform: scaleX(1);
+  }
 
-.pillar:hover .pillarIcon {
-  color: var(--color-gold-dark);
-  opacity: 1;
-  transform: rotate(-6deg) scale(1.06);
-  filter: drop-shadow(0 6px 14px rgba(201, 162, 75, 0.35));
-}
+  .pillar:hover .pillarIcon {
+    color: var(--color-gold-dark);
+    opacity: 1;
+    transform: rotate(-6deg) scale(1.06);
+    filter: drop-shadow(0 6px 14px rgba(201, 162, 75, 0.35));
+  }
 
-.pillar:hover .pillarIcon svg > polygon:first-of-type {
-  stroke: var(--color-gold-dark);
-  fill: rgba(201, 162, 75, 0.12);
-}
+  .pillar:hover .pillarIcon svg > polygon:first-of-type {
+    stroke: var(--color-gold-dark);
+    fill: rgba(201, 162, 75, 0.12);
+  }
 
-.pillar:hover .pillarText h3 {
-  color: var(--color-gold-dark);
-  transform: translateX(2px);
-}
+  .pillar:hover .pillarText h3 {
+    color: var(--color-gold-dark);
+    transform: translateX(2px);
+  }
 
-.pillar:hover .pillarText p {
-  opacity: 0.85;
+  .pillar:hover .pillarText p {
+    opacity: 0.85;
+  }
 }
 
 /* Honor reduced motion */
@@ -525,12 +558,34 @@
 @media (max-width: 1023px) {
   .pillarsGrid {
     grid-template-columns: repeat(2, 1fr);
-    gap: var(--sp-6);
+    gap: var(--sp-5);
+  }
+
+  .pillar {
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+    gap: var(--sp-3);
+  }
+
+  .pillarText {
+    text-align: center;
+  }
+
+  .pillarText h3,
+  .pillarText p {
+    text-align: center;
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 480px) {
   .pillarsGrid {
     grid-template-columns: 1fr;
+    gap: var(--sp-6);
+  }
+
+  .pillar {
+    max-width: 320px;
+    margin-inline: auto;
   }
 }
