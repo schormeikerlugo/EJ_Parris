@@ -28,7 +28,10 @@ export function initHeroAnimations() {
     // Estados iniciales
     gsap.set(headlineLines, { y: '110%', opacity: 0 });
     gsap.set([tagline, subheadline, cta], { y: 24, opacity: 0 });
-    gsap.set(portrait, { scale: 1.05, opacity: 0 });
+    // xPercent: -50 sustituye al transform: translateX(-50%) del CSS, que
+    // GSAP sobreescribe al manipular `scale`. Sin esto el portrait queda
+    // descentrado a la derecha (left:50% sin counter-translate).
+    gsap.set(portrait, { xPercent: -50, scale: 1.05, opacity: 0 });
     gsap.set(circles, { scale: 0.85, opacity: 0 });
     gsap.set(hudCorners, { opacity: 0 });
     gsap.set(hudDots, { opacity: 0 });
@@ -175,7 +178,6 @@ export function initHeroAnimations() {
         '[data-hero-tagline]',
         '[data-hero-sub]',
         '[data-hero-cta-wrap]',
-        '[data-hero-portrait]',
         '[data-hero-circles]',
         '#hero [data-hud]',
         '#hero [data-hud-dots]',
@@ -187,5 +189,11 @@ export function initHeroAnimations() {
       ],
       { opacity: 1, y: 0, x: 0, scale: 1 }
     );
+    // Portrait debe mantener xPercent: -50 para el centrado horizontal
+    gsap.set('[data-hero-portrait]', {
+      opacity: 1,
+      xPercent: -50,
+      scale: 1,
+    });
   });
 }

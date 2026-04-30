@@ -8,7 +8,9 @@
     "cta": "Cook like a pro athlete eats.",
     "ctaLabel": "Get the Recipe Books",
     "ctaType": "external",
-    "ctaHref": "mailto:hello@coachpow.com?subject=Recipe%20Books"
+    "ctaHref": "mailto:hello@coachpow.com?subject=Recipe%20Books",
+    "image": "recipes",
+    "imageAlt": "Macro-balanced meal prep on a marble counter — the food side of Coach POW's method."
   },
   {
     "id": "workshop",
@@ -19,7 +21,9 @@
     "cta": "Find the next city. Get on the list.",
     "ctaLabel": "Join the Waitlist",
     "ctaType": "external",
-    "ctaHref": "mailto:hello@coachpow.com?subject=Workshop%20Waitlist"
+    "ctaHref": "mailto:hello@coachpow.com?subject=Workshop%20Waitlist",
+    "image": "workshop",
+    "imageAlt": "Outdoor group workshop with battle ropes — Coach POW running hands-on training."
   },
   {
     "id": "1on1",
@@ -30,6 +34,8 @@
     "cta": "If pros trust him with their careers, imagine what he can do with your goals.",
     "ctaLabel": "Apply Now",
     "ctaType": "form",
-    "ctaHref": "#application-form"
+    "ctaHref": "#application-form",
+    "image": "1on1",
+    "imageAlt": "Premium private gym at sunset — the floor where pro athletes train 1-on-1 with Coach POW."
   }
 ]

@@ -164,17 +164,13 @@
   min-height: clamp(480px, 60vh, 760px);
   display: block;
   align-self: stretch;
-  /* Permite que la imagen sobresalga (overflow del hero ya recorta).
-     Safari fix: contain layout/paint para que el translateX se calcule sobre
-     la dimensión final del wrapper, no sobre cálculos intermedios. */
+  /* Permite que la imagen sobresalga (el overflow del .root ya recorta). */
   overflow: visible;
-  contain: layout paint;
 }
 
-/* Safari fix: <picture> es un wrapper inline-display que rompe el cálculo
-   de translateX en primera carga si <img> está absolute dentro. Hacemos que
-   <picture> sea un contenedor display:contents para que <img> sea hijo
-   directo del .portraitWrap a efectos de layout. */
+/* Safari fix: <picture> es inline por default. Lo convertimos en contents para
+   que el <img> sea hijo directo de .portraitWrap a efectos de layout y no
+   haya una caja intermedia que confunda el cálculo de Safari. */
 .portraitWrap picture {
   display: contents;
 }
@@ -200,28 +196,26 @@
   position: absolute;
   z-index: 2;
   bottom: 0;
-  /* Safari fix: usar left/right:0 + margin-inline:auto en vez de
-     left:50% + translateX(-50%). Esto evita que Safari calcule la posición
-     contra un width "fantasma" (antes de que <picture>/<source> resuelva
-     la variante correcta), lo que provocaba el offset a la derecha al
-     primer paint. Además GSAP no manipula left/right, solo transform —
-     así no hay conflicto entre el centrado layout y la animación. */
-  left: 0;
-  right: 0;
-  margin-inline: auto;
-  /* width controla el tamaño; height: auto preserva el aspect ratio nativo del PNG.
-     SIN object-fit/max-height para no limitar el crecimiento.
-     max-width: none → sobreescribe el reset global (img { max-width: 100% }).
-     aspect-ratio explícito: Safari reserva el espacio correcto antes de
-     resolver el <picture>/<source>, evitando reflow/offset durante carga. */
+  /* Centrado horizontal usando left:50% + translateX(-50%).
+     Para que Safari NO calcule la posición contra un width "fantasma"
+     (el bug de la imagen corrida a la derecha en primer paint), declaramos:
+       1. aspect-ratio explícito → reserva el espacio del <img> ANTES de
+          resolver el <picture>/<source>;
+       2. width determinístico (clamp resoluble en cualquier viewport);
+       3. transform-origin centrado;
+       4. will-change/backface-visibility → capa propia, sin repaints
+          raros durante el GSAP timeline.
+     Esta técnica permite que la imagen sobresalga del column (~50vw)
+     hacia ambos lados, que es el efecto visual deseado. */
+  left: 50%;
+  transform: translate3d(-50%, 0, 0);
+  transform-origin: 50% 100%;
   width: clamp(720px, 78vw, 1100px);
   max-width: none;
   height: auto;
   aspect-ratio: 4096 / 2734;
   pointer-events: none;
   user-select: none;
-  /* Promover a capa propia: evita repaints raros en Safari durante el primer
-     render mientras GSAP arranca su timeline (scale 1.05 → 1). */
   will-change: transform, opacity;
   backface-visibility: hidden;
 }

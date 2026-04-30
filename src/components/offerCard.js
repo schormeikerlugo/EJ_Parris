@@ -2,6 +2,33 @@ import styles from './offerCard.module.css';
 import offersData from '@/data/offers.json';
 import { create } from '@/utils/dom.js';
 
+const IMG_BASE = '/images/offers';
+
+function buildPicture(slug, alt) {
+  const picture = create('picture');
+
+  const sourceWebp = create('source');
+  sourceWebp.type = 'image/webp';
+  sourceWebp.srcset = `${IMG_BASE}/${slug}@sm.webp 480w, ${IMG_BASE}/${slug}.webp 800w, ${IMG_BASE}/${slug}@2x.webp 1400w`;
+  sourceWebp.sizes = '(min-width: 1200px) 33vw, (min-width: 768px) 50vw, 100vw';
+
+  const sourceJpg = create('source');
+  sourceJpg.type = 'image/jpeg';
+  sourceJpg.srcset = `${IMG_BASE}/${slug}@sm.jpg 480w, ${IMG_BASE}/${slug}.jpg 800w, ${IMG_BASE}/${slug}@2x.jpg 1400w`;
+  sourceJpg.sizes = '(min-width: 1200px) 33vw, (min-width: 768px) 50vw, 100vw';
+
+  const img = create('img');
+  img.src = `${IMG_BASE}/${slug}.jpg`;
+  img.alt = alt;
+  img.loading = 'lazy';
+  img.decoding = 'async';
+
+  picture.appendChild(sourceWebp);
+  picture.appendChild(sourceJpg);
+  picture.appendChild(img);
+  return picture;
+}
+
 export function renderOffers(mountEl) {
   if (!mountEl) return;
 
@@ -10,6 +37,26 @@ export function renderOffers(mountEl) {
       className: styles.card,
       attrs: { 'data-offer-card': '', 'data-offer-id': offer.id },
     });
+
+    // Media (figure with corners)
+    if (offer.image) {
+      const media = create('figure', { className: styles.media });
+      media.appendChild(buildPicture(offer.image, offer.imageAlt || offer.title));
+
+      ['tl', 'tr', 'bl', 'br'].forEach((pos) => {
+        const c = create('span', {
+          className: styles.corner,
+          attrs: { 'aria-hidden': 'true' },
+        });
+        c.dataset.pos = pos;
+        media.appendChild(c);
+      });
+
+      card.appendChild(media);
+    }
+
+    // Content wrapper
+    const content = create('div', { className: styles.content });
 
     const tag = create('span', { className: styles.tag });
     tag.textContent = offer.tag;
@@ -51,13 +98,14 @@ export function renderOffers(mountEl) {
     }
     actionWrapper.appendChild(action);
 
-    card.appendChild(tag);
-    card.appendChild(title);
-    card.appendChild(body);
-    card.appendChild(details);
-    card.appendChild(cta);
-    card.appendChild(actionWrapper);
+    content.appendChild(tag);
+    content.appendChild(title);
+    content.appendChild(body);
+    content.appendChild(details);
+    content.appendChild(cta);
+    content.appendChild(actionWrapper);
 
+    card.appendChild(content);
     mountEl.appendChild(card);
   });
 }
